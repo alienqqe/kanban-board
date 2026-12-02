@@ -1,6 +1,6 @@
 'use client'
 import React, { forwardRef, useMemo, useState } from 'react'
-import Draggable, { DraggableData, DraggableEvent } from 'react-draggable'
+import Draggable, { DraggableEvent } from 'react-draggable'
 import { Task } from '../types/task'
 import { TaskStatus } from '../types/TaskStatus'
 
@@ -42,7 +42,10 @@ const Column = forwardRef<HTMLDivElement, ColumnProps>(
     }, [tasks])
 
     return (
-      <div ref={ref} className='bg-neutral-900 p-4 rounded w-full min-h-[70vh]'>
+      <div
+        ref={ref}
+        className={`relative bg-neutral-900 p-4 rounded w-full min-h-[70vh] ${draggingId ? 'z-10' : ''}`}
+      >
         <div className='mb-3 flex items-center justify-between gap-3'>
           <h2 className='font-bold uppercase text-neutral-300'>{name}</h2>
         </div>
@@ -52,17 +55,13 @@ const Column = forwardRef<HTMLDivElement, ColumnProps>(
             <Draggable
               key={task.id}
               nodeRef={nodeRefs[task.id]}
-              bounds='body'
+              position={{ x: 0, y: 0 }}
+              cancel='button'
               onStart={() => setDraggingId(task.id)}
-              onStop={(e, data: DraggableData) => {
+              onStop={(e) => {
                 setDraggingId(null)
                 const { x, y } = getClientPoint(e)
                 const dropCol = findColumnAtPoint(x, y)
-
-                // Always reset transform so cards snap back if not moved to another column.
-                if (data?.node) {
-                  data.node.style.transform = 'translate(0px, 0px)'
-                }
 
                 if (dropCol && dropCol !== name) {
                   onDropTask(task.id, name, dropCol)
@@ -72,7 +71,7 @@ const Column = forwardRef<HTMLDivElement, ColumnProps>(
               <div
                 ref={nodeRefs[task.id]}
                 className={`p-3 rounded bg-neutral-800 border border-neutral-700 cursor-move select-none shadow ${
-                  draggingId === task.id ? 'opacity-80 ring-2 ring-blue-500' : ''
+                  draggingId === task.id ? 'relative z-20 opacity-80 ring-2 ring-blue-500' : ''
                 }`}
               >
                 <div className='flex items-start justify-between gap-3'>

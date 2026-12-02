@@ -2,8 +2,6 @@
 const bcrypt = require('bcrypt')
 const jwt = require('jsonwebtoken')
 const supabase = require('../utils/supabaseClient.js')
-const dotenv = require('dotenv')
-dotenv.config()
 
 const JWT_SECRET = process.env.JWT_SECRET
 const REFRESH_SECRET = process.env.REFRESH_SECRET

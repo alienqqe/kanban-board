@@ -141,7 +141,7 @@ const AuthForm = ({ mode }: { mode: 'login' | 'register' }) => {
         <p className='text-sm text-neutral-400'>
           {mode === 'login' ? (
             <>
-              Don't have an account?{' '}
+              Don&apos;t have an account?{' '}
               <a href='/register' className='text-blue-400'>
                 Register
               </a>

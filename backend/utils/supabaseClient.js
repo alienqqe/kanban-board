@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
 const { createClient } = require('@supabase/supabase-js')
-require('dotenv').config()
+require('../config/env')
 
 const supabase = createClient(
   process.env.SUPABASE_URL,

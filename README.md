@@ -2,6 +2,16 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
+Local configuration:
+
+1. Copy `.env.example` to `.env.local` in the project root.
+2. Copy `backend/.env.example` to `backend/.env` if it does not exist.
+3. In `backend/.env`, fill in your Supabase project URL and anon API key for the existing database. Generate two separate signing secrets using `openssl rand -hex 32`, one for `JWT_SECRET` and one for `REFRESH_SECRET`.
+4. Start the API with `node backend/index.js` from the project root (or `node index.js` from `backend`). The backend always loads `backend/.env`.
+5. Start the frontend in a second terminal with `npm run dev`. Restart the relevant server after editing its environment file.
+
+The frontend connects to `http://localhost:4000` through `NEXT_PUBLIC_BACKEND_URL`. Supabase credentials and signing secrets belong only in `backend/.env`. Local environment files are ignored by Git.
+
 First, run the development server:
 
 ```bash
